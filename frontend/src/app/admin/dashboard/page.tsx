@@ -1036,7 +1036,7 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {tables.map(tbl => {
                 const tokenStr = tbl.qrToken || tbl.activeToken || `tbl-00${tbl.id}`;
-                const targetUrl = tbl.qrUrl || `http://localhost:3000/t/${tokenStr}`;
+                const targetUrl = tbl.qrUrl || `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/t/${tokenStr}`;
                 const tableName = tbl.name || tbl.tableNumber || `Table ${tbl.id}`;
                 return (
                   <div key={tbl.id} className="glass-card p-5 rounded-3xl border-zinc-800 flex flex-col items-center text-center hover:border-purple-500/40 transition">

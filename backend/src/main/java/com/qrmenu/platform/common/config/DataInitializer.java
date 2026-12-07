@@ -35,6 +35,8 @@ public class DataInitializer implements CommandLineRunner {
     private final ProductRepository productRepository;
     private final CustomerOrderRepository orderRepository;
     private final PasswordEncoder passwordEncoder;
+    @org.springframework.beans.factory.annotation.Value("${app.seed.password:password123}")
+    private String seedPassword;
 
     public DataInitializer(BusinessRepository businessRepository, BranchRepository branchRepository, StaffUserRepository staffUserRepository, RestaurantTableRepository tableRepository, MenuCategoryRepository categoryRepository, ProductRepository productRepository, CustomerOrderRepository orderRepository, PasswordEncoder passwordEncoder) {
         this.businessRepository = businessRepository;
@@ -57,7 +59,7 @@ public class DataInitializer implements CommandLineRunner {
                 return branchRepository.save(b);
             });
             if (staffUserRepository.count() == 0) {
-                String encodedPwd = passwordEncoder.encode("password123");
+                String encodedPwd = passwordEncoder.encode(seedPassword);
                 staffUserRepository.save(StaffUser.builder().business(existingBusiness).branch(existingBranch).email("admin@gourmet.com").passwordHash(encodedPwd).firstName("Admin").lastName("Manager").role(Role.ADMIN).isActive(true).build());
                 staffUserRepository.save(StaffUser.builder().business(existingBusiness).branch(existingBranch).email("waiter@gourmet.com").passwordHash(encodedPwd).firstName("John").lastName("Waiter").role(Role.WAITER).isActive(true).build());
                 staffUserRepository.save(StaffUser.builder().business(existingBusiness).branch(existingBranch).email("cashier@gourmet.com").passwordHash(encodedPwd).firstName("Sarah").lastName("Cashier").role(Role.CASHIER).isActive(true).build());
@@ -81,7 +83,7 @@ public class DataInitializer implements CommandLineRunner {
         Branch branch = Branch.builder().business(business).name("Main Branch").address("123 Culinary Boulevard, Downtown").phone("+1 (555) 019-2832").isActive(true).build();
         branch = branchRepository.save(branch);
         // 3. Create Staff Users
-        String encodedPassword = passwordEncoder.encode("password123");
+        String encodedPassword = passwordEncoder.encode(seedPassword);
         StaffUser adminUser = StaffUser.builder().business(business).branch(branch).email("admin@gourmet.com").passwordHash(encodedPassword).firstName("Admin").lastName("Manager").role(Role.ADMIN).isActive(true).build();
         staffUserRepository.save(adminUser);
         StaffUser waiterUser = StaffUser.builder().business(business).branch(branch).email("waiter@gourmet.com").passwordHash(encodedPassword).firstName("John").lastName("Waiter").role(Role.WAITER).isActive(true).build();

@@ -85,7 +85,7 @@ export default function StaffTablesPage() {
   const handleRotateToken = (tableId: number) => {
     const newToken = Math.random().toString(36).substring(2, 14);
     setTables(prev =>
-      prev.map(t => (t.id === tableId ? { ...t, activeToken: newToken, qrToken: newToken, qrUrl: `http://localhost:3000/t/${newToken}` } : t))
+      prev.map(t => (t.id === tableId ? { ...t, activeToken: newToken, qrToken: newToken, qrUrl: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/t/${newToken}` } : t))
     );
   };
 

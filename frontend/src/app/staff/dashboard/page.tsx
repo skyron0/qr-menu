@@ -71,7 +71,7 @@ export default function StaffKitchenDashboard() {
     }
 
     // Setup STOMP WebSocket client
-    const socket = new SockJS('http://localhost:8080/ws');
+    const socket = new SockJS(`${process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:8080'}/ws`);
     const stompClient = new Client({
       webSocketFactory: () => socket as any,
       onConnect: () => {
